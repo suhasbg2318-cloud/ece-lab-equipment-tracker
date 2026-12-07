@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ECE Lab Tracker{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">EL</div>
+            <div><strong>ECE LAB</strong><small>Equipment Tracker</small></div>
+        </div>
+        <nav>
+            <a href="{{ url_for('dashboard') }}">▦ &nbsp; Dashboard</a>
+            <a href="{{ url_for('equipment_list') }}">▤ &nbsp; Equipment</a>
+            <a href="{{ url_for('add_equipment') }}">＋ &nbsp; Add Equipment</a>
+            <a href="{{ url_for('maintenance_list') }}">⌁ &nbsp; Maintenance</a>
+            <a href="{{ url_for('add_maintenance') }}">＋ &nbsp; Add Maintenance</a>
+        </nav>
+        <div class="sidebar-note">ECE Laboratory<br><span>Asset management system</span></div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <span class="eyebrow">ELECTRONICS & COMMUNICATION ENGINEERING</span>
+                <h1>{% block page_heading %}Laboratory Overview{% endblock %}</h1>
+            </div>
+            <div class="top-pill">● &nbsp; Local file storage</div>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+        <footer>ECE Lab Tracker · Python + Flask + CSV file storage</footer>
+    </main>
+</body>
+</html>

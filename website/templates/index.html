@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | ECE Lab Tracker{% endblock %}
+{% block page_heading %}Dashboard{% endblock %}
+{% block content %}
+<section class="welcome">
+    <div><span class="eyebrow light">LABORATORY ASSET MANAGEMENT</span>
+    <h2>Equipment at a glance</h2>
+    <p>Track computers, hardware kits and their maintenance records in one place.</p></div>
+    <a class="button button-white" href="{{ url_for('add_equipment') }}">＋ Add equipment</a>
+</section>
+
+<section class="stats">
+    <article class="stat-card"><span>Total equipment</span><strong>{{ counts.total }}</strong><small>Registered assets</small></article>
+    <article class="stat-card"><span>Working</span><strong class="green">{{ counts.working }}</strong><small>Ready for use</small></article>
+    <article class="stat-card"><span>Under maintenance</span><strong class="orange">{{ counts.maintenance }}</strong><small>Being serviced</small></article>
+    <article class="stat-card"><span>Not working</span><strong class="red">{{ counts.not_working }}</strong><small>Needs attention</small></article>
+</section>
+
+<div class="two-columns">
+    <section class="panel">
+        <div class="panel-heading"><div><h3>Recently added equipment</h3><p>Latest registered laboratory assets</p></div>
+        <a href="{{ url_for('equipment_list') }}">View all →</a></div>
+        {% if equipment %}
+        <div class="table-wrap"><table><thead><tr><th>Serial number</th><th>Equipment</th><th>Status</th></tr></thead>
+        <tbody>{% for item in equipment %}<tr>
+            <td class="serial">{{ item.serial_number }}</td><td>{{ item.equipment_name }}</td>
+            <td><span class="status {{ item.status|lower|replace(' ', '-') }}">{{ item.status }}</span></td>
+        </tr>{% endfor %}</tbody></table></div>
+        {% else %}<div class="empty">No equipment added yet. Use “Add equipment” to create your first record.</div>{% endif %}
+    </section>
+    <section class="panel">
+        <div class="panel-heading"><div><h3>Recent maintenance</h3><p>Latest service log entries</p></div>
+        <a href="{{ url_for('maintenance_list') }}">View all →</a></div>
+        {% if recent %}
+        <div class="activity-list">{% for item in recent %}
+            <div class="activity"><div class="activity-dot"></div><div><strong>{{ item.serial_number }}</strong>
+            <p>{{ item.issue }}</p><small>{{ item.maintenance_date }} · {{ item.technician }}</small></div></div>
+        {% endfor %}</div>
+        {% else %}<div class="empty">No maintenance records yet.</div>{% endif %}
+    </section>
+</div>
+{% endblock %}

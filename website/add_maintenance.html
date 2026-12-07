@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Add Maintenance | ECE Lab Tracker{% endblock %}
+{% block page_heading %}Add maintenance record{% endblock %}
+{% block content %}
+<section class="panel form-panel">
+    <div class="panel-heading"><div><h3>Record a service activity</h3><p>Choose registered equipment and describe the maintenance work.</p></div></div>
+    {% if equipment %}
+    <form method="post" class="form-grid">
+        <label>Equipment serial number *<select name="serial_number" required><option value="">Select equipment</option>{% for item in equipment %}<option value="{{ item.serial_number }}">{{ item.serial_number }} — {{ item.equipment_name }}</option>{% endfor %}</select></label>
+        <label>Maintenance date *<input type="date" name="maintenance_date" value="{{ today }}" required></label>
+        <label class="full">Issue reported *<textarea name="issue" rows="2" required placeholder="Describe the problem"></textarea></label>
+        <label class="full">Action taken *<textarea name="action_taken" rows="2" required placeholder="Describe inspection, repair or replacement"></textarea></label>
+        <label>Technician / staff name *<input name="technician" required placeholder="Name of person who performed the work"></label>
+        <div class="form-actions full"><a class="button button-muted" href="{{ url_for('maintenance_list') }}">Cancel</a><button class="button" type="submit">Save maintenance record</button></div>
+    </form>
+    {% else %}<div class="empty">Add equipment first. A maintenance record must be linked to a registered serial number.<br><br><a class="button" href="{{ url_for('add_equipment') }}">Add equipment</a></div>{% endif %}
+</section>
+{% endblock %}

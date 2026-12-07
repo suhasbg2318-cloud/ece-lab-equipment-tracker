@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Equipment | ECE Lab Tracker{% endblock %}
+{% block page_heading %}Equipment records{% endblock %}
+{% block content %}
+<div class="page-actions">
+    <form class="search-form" method="get" action="{{ url_for('equipment_list') }}">
+        <input name="search" value="{{ search }}" placeholder="Search serial number, name or category...">
+        <button class="button" type="submit">Search</button>
+        {% if search %}<a class="button button-muted" href="{{ url_for('equipment_list') }}">Clear</a>{% endif %}
+    </form>
+    <a class="button" href="{{ url_for('add_equipment') }}">＋ Add equipment</a>
+</div>
+<section class="panel">
+    <div class="panel-heading"><div><h3>All equipment</h3><p>{{ equipment|length }} matching record(s)</p></div></div>
+    {% if equipment %}
+    <div class="table-wrap"><table><thead><tr><th>Serial number</th><th>Equipment</th><th>Category</th><th>Location</th><th>Status</th><th>Update status</th></tr></thead>
+    <tbody>{% for item in equipment %}<tr>
+        <td class="serial">{{ item.serial_number }}</td><td><strong>{{ item.equipment_name }}</strong><small class="subtext">{{ item.date_added }}</small></td>
+        <td>{{ item.category }}</td><td>{{ item.location }}</td>
+        <td><span class="status {{ item.status|lower|replace(' ', '-') }}">{{ item.status }}</span></td>
+        <td><form class="inline-form" method="post" action="{{ url_for('update_status', serial_number=item.serial_number) }}">
+            <select name="status">{% for status in ['Working', 'Under Maintenance', 'Not Working'] %}<option {% if item.status == status %}selected{% endif %}>{{ status }}</option>{% endfor %}</select>
+            <button class="small-button" type="submit">Save</button>
+        </form></td>
+    </tr>{% endfor %}</tbody></table></div>
+    {% else %}<div class="empty">No matching equipment found.</div>{% endif %}
+</section>
+{% endblock %}

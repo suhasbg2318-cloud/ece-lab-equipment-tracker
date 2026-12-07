@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Maintenance | ECE Lab Tracker{% endblock %}
+{% block page_heading %}Maintenance history{% endblock %}
+{% block content %}
+<div class="page-actions"><p class="muted">Service and repair records for registered equipment.</p><a class="button" href="{{ url_for('add_maintenance') }}">＋ Add maintenance record</a></div>
+<section class="panel">
+    <div class="panel-heading"><div><h3>Maintenance log</h3><p>{{ records|length }} record(s)</p></div></div>
+    {% if records %}<div class="table-wrap"><table><thead><tr><th>Date</th><th>Serial number</th><th>Issue reported</th><th>Action taken</th><th>Technician</th></tr></thead>
+    <tbody>{% for item in records %}<tr><td>{{ item.maintenance_date }}</td><td class="serial">{{ item.serial_number }}</td><td>{{ item.issue }}</td><td>{{ item.action_taken }}</td><td>{{ item.technician }}</td></tr>{% endfor %}</tbody></table></div>
+    {% else %}<div class="empty">No maintenance history available. Add a record when equipment is serviced.</div>{% endif %}
+</section>
+{% endblock %}

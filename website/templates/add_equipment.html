@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Add Equipment | ECE Lab Tracker{% endblock %}
+{% block page_heading %}Add equipment{% endblock %}
+{% block content %}
+<section class="panel form-panel">
+    <div class="panel-heading"><div><h3>Register a new asset</h3><p>Enter the equipment details below. Serial number must be unique.</p></div></div>
+    <form method="post" class="form-grid">
+        <label>Serial number *<input name="serial_number" required placeholder="e.g. ECE-PC-001"></label>
+        <label>Equipment name *<input name="equipment_name" required placeholder="e.g. Desktop Computer"></label>
+        <label>Category *<select name="category" required><option value="">Select category</option><option>Computer</option><option>Hardware Kit</option><option>Measuring Instrument</option><option>Electronic Component</option><option>Other</option></select></label>
+        <label>Lab location *<input name="location" required placeholder="e.g. Lab 1, Table 4"></label>
+        <label>Status *<select name="status" required>{% for status in statuses %}<option>{{ status }}</option>{% endfor %}</select></label>
+        <label class="full">Notes<textarea name="notes" rows="3" placeholder="Optional details about this equipment"></textarea></label>
+        <div class="form-actions full"><a class="button button-muted" href="{{ url_for('equipment_list') }}">Cancel</a><button class="button" type="submit">Save equipment</button></div>
+    </form>
+</section>
+{% endblock %}
